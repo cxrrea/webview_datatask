@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Mortalidade no Brasil - Dashboard Interativo</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>📊 Análise de Mortalidade no Brasil</h1>
+        <p>Sistema de Informação sobre Mortalidade (SIM/DATASUS) - 2010-2024</p>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters">
+        <div class="filter-group">
+            <label>Período</label>
+            <select id="periodFilter">
+                <option value="all">2010-2024 (Completo)</option>
+                <option value="recent">2020-2024 (Recente)</option>
+                <option value="pandemic">2020-2022 (Pandemia)</option>
+                <option value="pre-pandemic">2010-2019 (Pré-pandemia)</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Região</label>
+            <select id="regionFilter">
+                <option value="brasil">Brasil</option>
+                <option value="sudeste">Sudeste</option>
+                <option value="sul">Sul</option>
+                <option value="nordeste">Nordeste</option>
+                <option value="norte">Norte</option>
+                <option value="centro-oeste">Centro-Oeste</option>
+            </select>
+        </div>
+
+        <button onclick="updateDashboard()">🔄 Atualizar</button>
+        <button onclick="exportData()">💾 Exportar Dados</button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value" id="totalDeaths">1.398.234</div>
+            <div class="stat-label">Total de Óbitos (2024)</div>
+            <span class="stat-change positive">↓ 2,2% vs 2023</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value" id="mortalityRate">6,4</div>
+            <div class="stat-label">Taxa por 1.000 hab</div>
+            <span class="stat-change positive">↓ 0,2 pontos</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-value">26,1%</div>
+            <div class="stat-label">Doenças Cardiovasculares</div>
+            <span class="stat-change negative">Principal causa</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👴</div>
+            <div class="stat-value">69,8%</div>
+            <div class="stat-label">Idosos (60+ anos)</div>
+            <span class="stat-change negative">Maior vulnerabilidade</span>
+        </div>
+    </div>
+
+    <!-- Insights -->
+    <div class="insight-box">
+        <h3>💡 Principais Insights (2010-2024)</h3>
+        <ul>
+            <li>Crescimento de 23% na mortalidade total em 15 anos (2010 → 2024)</li>
+            <li>Pico em 2021 devido à COVID-19 (1.734M óbitos)</li>
+            <li>Taxa retornou ao nível pré-pandemia</li>
+            <li>Doenças cardiovasculares seguem como principal causa</li>
+            <li>70% dos óbitos são de pessoas acima de 60 anos</li>
+        </ul>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="charts-grid">
+
+        <div class="chart-card full-width-chart">
+            <h3>📈 Evolução Temporal da Mortalidade (2010-2024)</h3>
+            <div class="chart-container">
+                <canvas id="temporalChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>🎯 Distribuição por Causas de Morte</h3>
+            <div class="chart-container">
+                <canvas id="causesChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>🗺️ Top 10 Estados (Maior Mortalidade)</h3>
+            <div class="chart-container">
+                <canvas id="statesChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>👥 Distribuição por Faixa Etária</h3>
+            <div class="chart-container">
+                <canvas id="ageChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>⚧ Distribuição por Sexo</h3>
+            <div class="chart-container">
+                <canvas id="genderChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tabela -->
+    <div class="table-container">
+        <h3 style="margin-bottom:20px;color:#2d3748;">📊 Dados Detalhados por Ano</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ano</th>
+                    <th>Total de Óbitos</th>
+                    <th>Taxa 1.000 hab</th>
+                    <th>Variação</th>
+                    <th>Principal Causa</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="dataTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="script.js">
+</script>
+</body>
+</html>
